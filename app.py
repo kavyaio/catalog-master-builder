@@ -5,7 +5,11 @@ import pdfplumber
 import pandas as pd
 from io import BytesIO
 import re
-pytesseract.pytesseract.tesseract_cmd = "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+import sys
+
+if sys.platform.startswith('win'):
+    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
 
 st.set_page_config(page_title="Product Master Builder", layout="wide")
 
